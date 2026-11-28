@@ -5,36 +5,45 @@ interface Props {
   eyebrow?: string;
   title?: string;
   intro?: string;
-  tone?: 'paper' | 'alt' | 'card';
+  /** dark: an inset, rounded near-black sheet (cinematic frame system). */
+  tone?: 'paper' | 'alt' | 'card' | 'dark';
   class?: string;
   narrow?: boolean;
 }
 const { id, number, eyebrow, title, intro, tone = 'paper', narrow = false, class: cls } = Astro.props;
 const headingId = id ? `${id}-title` : undefined;
+const dark = tone === 'dark';
 ---
 
-<section id={id} aria-labelledby={title ? headingId : undefined} class:list={['py-16 sm:py-24', tone === 'alt' && 'bg-paper-2/70', tone === 'card' && 'bg-card', cls]}>
-  <div class:list={['container-x', narrow && 'max-w-[56rem]']}>
-    {
-      (title || eyebrow) && (
-        <header class:list={['mb-10 grid gap-4 sm:mb-14', intro && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-12']}>
-          <div>
-            {(number || eyebrow) && (
-              <p class="eyebrow mb-4 flex items-center gap-3">
-                {number && <span class="inline-grid h-7 min-w-7 place-items-center rounded-full bg-ink px-2 text-[0.72rem] text-paper">{number}</span>}
-                {eyebrow}
-              </p>
-            )}
-            {title && (
-              <h2 id={headingId} class="text-h2">
-                {title}
-              </h2>
-            )}
-          </div>
-          {intro && <p class="max-w-xl text-lead text-ink-2">{intro}</p>}
-        </header>
-      )
-    }
-    <slot />
+<section
+  id={id}
+  aria-labelledby={title ? headingId : undefined}
+  class:list={[dark ? 'frame-inset py-3 sm:py-5' : 'py-20 sm:py-28', tone === 'alt' && 'bg-paper-2/70', tone === 'card' && 'bg-card', cls]}
+>
+  <div class:list={[dark && 'frame-dark frame-copy py-20 sm:py-28']}>
+    {dark && <div class="frame-guides" aria-hidden="true" />}
+    <div class:list={['container-x relative', narrow && 'max-w-[56rem]']}>
+      {
+        (title || eyebrow) && (
+          <header class:list={['sec-head mb-12 grid gap-5 sm:mb-16', intro && 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-16']}>
+            <div>
+              {(number || eyebrow) && (
+                <p class="eyebrow sec-label mb-5">
+                  {number && <span class:list={['font-semibold', dark ? 'text-signal' : 'text-signal-deep']}>[ {number} ]</span>}
+                  {eyebrow}
+                </p>
+              )}
+              {title && (
+                <h2 id={headingId} class="text-h2">
+                  {title}
+                </h2>
+              )}
+            </div>
+            {intro && <p class="max-w-xl text-lead text-ink-2">{intro}</p>}
+          </header>
+        )
+      }
+      <slot />
+    </div>
   </div>
 </section>

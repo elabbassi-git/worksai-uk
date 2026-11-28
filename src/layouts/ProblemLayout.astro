@@ -1,5 +1,4 @@
 ---
-import FlowLines from '@/components/FlowLines.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
@@ -26,13 +25,15 @@ const wa = `Hello Works AI, I read your guide on ${d.keyword} and would like som
 
 <BaseLayout title={d.title} description={d.description} path={d.path} breadcrumbs={[{ name: d.h1, path: d.path }]} schema={d.faq.length ? [faqPage(faqFilled)] : []} updated={d.updated} whatsappMessage={wa}>
   <div class="read-progress" aria-hidden="true"></div>
-  <section class="grain relative overflow-hidden">
-    <FlowLines />
-    <div class="container-x relative pb-14 pt-10 sm:pb-20 sm:pt-14">
+  <section class="frame-inset hero-pull relative">
+    <div class="frame-dark">
+    <div class="frame-guides" aria-hidden="true"></div>
+    <div class="frame-copy container-x relative pb-20 pt-10 sm:pb-28 sm:pt-14">
       <p class="eyebrow reveal">For {d.audience}</p>
       <h1 class="mt-5 text-h1">{d.h1}</h1>
       <p class="reveal reveal-2 mt-6 text-lead text-ink-2" data-speakable>{fillPrices(d.answer)}</p>
       <CtaButtons whatsappMessage={wa} class="reveal reveal-3 mt-9" />
+    </div>
     </div>
   </section>
 

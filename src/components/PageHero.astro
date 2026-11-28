@@ -1,7 +1,8 @@
 ---
 /**
- * Centred hero with a soft glow background and a pill eyebrow (layout pattern adapted
- * from workai.ma, kept in the Works AI light palette). Optional badge and CTA slot.
+ * Centred cinematic hero: an inset near-black frame (eclipse-arc glow, grain, guide lines)
+ * under the floating pill header, with a glass eyebrow chip, mega title, intro, optional
+ * badge and a CTA slot. Shares the frame system with the homepage hero.
  */
 interface Props {
   eyebrow: string;
@@ -10,27 +11,28 @@ interface Props {
   badge?: string;
 }
 const { eyebrow, title, intro, badge } = Astro.props;
-import FlowLines from './FlowLines.astro';
 ---
 
-<section class="page-hero grain relative overflow-hidden">
-  <FlowLines />
-  <div class="container-x relative flex flex-col items-center pb-14 pt-12 text-center sm:pb-20 sm:pt-16">
-    <p class="reveal inline-flex items-center gap-2 rounded-full border border-line bg-card/80 px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-2 shadow-[var(--shadow-card)]">
-      <span class="size-1.5 rounded-full bg-signal" aria-hidden="true"></span>
-      {eyebrow}
-    </p>
-    <h1 class="mt-6 max-w-4xl text-h1">{title}</h1>
-    {intro && <p class="reveal reveal-2 mt-6 max-w-2xl text-lead text-ink-2" data-speakable>{intro}</p>}
-    {
-      badge && (
-        <p class="reveal reveal-3 mt-7 inline-flex items-center gap-2 rounded-full bg-moss-soft px-4 py-2 text-sm font-semibold text-moss">
-          <span class="live size-2 rounded-full bg-moss" aria-hidden="true" />
-          {badge}
-        </p>
-      )
-    }
-    <div class="reveal reveal-3 flex w-full flex-col items-center empty:hidden"><slot /></div>
+<section class="page-hero frame-inset hero-pull relative">
+  <div class="frame-dark">
+    <div class="frame-guides" aria-hidden="true"></div>
+    <div class="frame-copy container-x relative flex flex-col items-center pb-24 pt-12 text-center sm:pb-32 sm:pt-20">
+      <p class="chip-dark reveal inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em]">
+        <span class="size-1.5 rounded-full bg-signal" aria-hidden="true"></span>
+        {eyebrow}
+      </p>
+      <h1 class="mt-8 max-w-5xl text-h1">{title}</h1>
+      {intro && <p class="reveal reveal-2 mt-7 max-w-2xl text-lead text-ink-2" data-speakable>{intro}</p>}
+      {
+        badge && (
+          <p class="chip-dark reveal reveal-3 mt-8 inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-semibold">
+            <span class="live size-2 rounded-full bg-[#5fd39a]" aria-hidden="true" />
+            {badge}
+          </p>
+        )
+      }
+      <div class="reveal reveal-3 flex w-full flex-col items-center empty:hidden"><slot /></div>
+    </div>
   </div>
 </section>
 

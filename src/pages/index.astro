@@ -5,7 +5,6 @@ import CtaBand from '@/components/CtaBand.astro';
 import Faq from '@/components/Faq.astro';
 import HeroShowcase from '@/components/HeroShowcase.astro';
 import TechMarquee from '@/components/TechMarquee.astro';
-import FlowLines from '@/components/FlowLines.astro';
 import PlatformShowcase from '@/components/PlatformShowcase.astro';
 import ProcessExplorer from '@/components/ProcessExplorer.astro';
 import { getEntry } from 'astro:content';
@@ -120,40 +119,60 @@ const faq = [
   path="/"
   schema={[faqPage(faq.map((f) => ({ q: f.q, a: fillPrices(f.a) })))]}
 >
-  <!-- Hero -->
-  <section class="grain relative overflow-hidden">
-    <FlowLines />
-    <div class="container-x relative grid items-center gap-8 pb-14 pt-6 sm:gap-10 sm:pb-16 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-20 lg:pt-12">
-      <div>
+  <!-- Hero: a cinematic inset frame that opens out of a stadium pill (adapted from the
+       MotionSites "Wild Pil" reveal), eclipse footage, centred mega headline, and the live
+       showcase rising out of the frame. -->
+  <section class="home-hero frame-inset hero-pull relative overflow-x-clip" aria-label="Works AI">
+    <div class="frame-dark hero-frame">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" muted loop playsinline preload="none" tabindex="-1" data-hero-video>
+          <source data-src="/media/hero-eclipse.webm" type="video/webm" />
+          <source data-src="/media/hero-eclipse.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="frame-guides" aria-hidden="true"></div>
+
+      <div class="frame-copy container-x relative flex flex-col items-center pb-[clamp(12.5rem,26vw,21rem)] pt-10 text-center sm:pt-16 lg:pt-20">
         <!-- Synced hero copy: all four blocks share one grid cell, so the height never changes (CLS 0). -->
-        <div class="hero-copy grid" data-hero-copy>
+        <div class="hero-copy grid w-full justify-items-center" data-hero-copy>
           {
             [
-              { eyebrow: 'SaaS & platform development studio for UK businesses', pre: 'We build', post: 'SaaS platforms.', b: 'You own every line.', text: 'Works AI designs, engineers and launches production-ready SaaS products, customer platforms and AI-powered web apps. One fixed price, paid once. The code, accounts and data are yours.' },
-              { eyebrow: 'Professional web development', pre: 'Websites', post: 'that load fast', b: 'and win enquiries.', text: 'Fast, accessible business websites with on-page SEO and an AI chat assistant built in, for one fixed price, launched on hosting in your name.' },
-              { eyebrow: 'AI & workflow automation', pre: 'Every enquiry', post: 'answered,', b: 'booked and logged.', text: 'AI assistants and automations that qualify leads, book appointments, send WhatsApp confirmations and sync your CRM around the clock. A one-time build, with no monthly fee.' },
-              { eyebrow: 'SEO & search growth', pre: 'Get found', post: 'on Google', b: 'by the right customers.', text: 'Search-first page structure, Google Business Profile set-up and on-page SEO that help local customers find you. No ranking guarantees, just the work that moves the needle.' },
+              { eyebrow: 'SaaS & platform development studio for UK businesses', a: 'We build SaaS platforms.', b: 'You own every line.', text: 'Works AI designs, engineers and launches production-ready SaaS products, customer platforms and AI-powered web apps. One fixed price, paid once. The code, accounts and data are yours.' },
+              { eyebrow: 'Professional web development', a: 'Websites that load fast', b: 'and win enquiries.', text: 'Fast, accessible business websites with on-page SEO and an AI chat assistant built in, for one fixed price, launched on hosting in your name.' },
+              { eyebrow: 'AI & workflow automation', a: 'Every enquiry answered,', b: 'booked and logged.', text: 'AI assistants and automations that qualify leads, book appointments, send WhatsApp confirmations and sync your CRM around the clock. A one-time build, with no monthly fee.' },
+              { eyebrow: 'SEO & search growth', a: 'Get found on Google', b: 'by the right customers.', text: 'Search-first page structure, Google Business Profile set-up and on-page SEO that help local customers find you. No ranking guarantees, just the work that moves the needle.' },
             ].map((c, i) => (
-              <div class:list={['copy-block', i === 0 && 'is-active']} data-copy={i} aria-hidden={i === 0 ? undefined : 'true'}>
-                <p class="eyebrow flex items-center gap-2">
-                  <span class="size-2 rounded-full bg-signal" aria-hidden="true" />
+              <div class:list={['copy-block flex flex-col items-center', i === 0 && 'is-active']} data-copy={i} aria-hidden={i === 0 ? undefined : 'true'}>
+                <p class="hero-chip inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] sm:text-[0.74rem]">
+                  <span class="size-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
                   {c.eyebrow}
                 </p>
                 {i === 0 ? (
-                  <h1 class="hero-title mt-4 text-display sm:mt-6">
-                    {c.pre} <span class="hpill" aria-hidden="true"><span class="hpill-in"><video muted loop playsinline preload="none" poster="/media/hero-pill.webp" data-pill-video><source data-src="/media/hero-pill.webm" type="video/webm" /><source data-src="/media/hero-pill.mp4" type="video/mp4" /></video></span></span><br /> {c.post} <span class="block text-ink-3 [text-wrap:balance]">{c.b}</span>
+                  <h1 class="hero-title mt-7 max-w-[14ch] sm:mt-9">
+                    {c.a} <span class="hero-muted">{c.b}</span>
                   </h1>
                 ) : (
-                  <p class="hero-title text-display mt-4 font-display [text-wrap:balance] sm:mt-6">
-                    {c.pre} <span class="hpill" aria-hidden="true"><span class="hpill-in"><video muted loop playsinline preload="none" poster="/media/hero-pill.webp" data-pill-video><source data-src="/media/hero-pill.webm" type="video/webm" /><source data-src="/media/hero-pill.mp4" type="video/mp4" /></video></span></span><br /> {c.post} <span class="block text-ink-3 [text-wrap:balance]">{c.b}</span>
+                  <p class="hero-title mt-7 max-w-[14ch] font-display sm:mt-9">
+                    {c.a} <span class="hero-muted">{c.b}</span>
                   </p>
                 )}
-                <p class="mt-5 max-w-xl text-lead text-ink-2 sm:mt-6" data-speakable={i === 0 ? true : undefined}>{c.text}</p>
+                <p class="mt-7 max-w-[40rem] text-lead text-ink-2 sm:mt-8" data-speakable={i === 0 ? true : undefined}>{c.text}</p>
               </div>
             ))
           }
         </div>
+        <ul class="mt-9 flex flex-wrap justify-center gap-2 text-[0.8rem] sm:mt-10 sm:gap-3 sm:text-sm" aria-label="How we work">
+          {['One fixed price, paid once', 'You own the code and data', 'UK business hours (GMT/BST)'].map((f) => (
+            <li class="hero-fact inline-flex items-center gap-2 rounded-full px-3.5 py-2">
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              {f}
+            </li>
+          ))}
+        </ul>
       </div>
+    </div>
+    <div class="container-x relative z-10 -mt-[clamp(10.5rem,22vw,17.5rem)]">
       <HeroShowcase />
     </div>
   </section>
@@ -232,7 +251,7 @@ const faq = [
   </Section>
 
   <!-- Prices -->
-  <Section id="prices" eyebrow="Prices" title="Pay once. Own it. No monthly fees." intro="Every project is a single fixed price agreed before we start. No retainers, no subscriptions, no lock-in." tone="alt">
+  <Section id="prices" eyebrow="Prices" title="Pay once. Own it. No monthly fees." intro="Every project is a single fixed price agreed before we start. No retainers, no subscriptions, no lock-in." tone="dark">
     <div class="card overflow-hidden">
       <table class="w-full text-left">
         <caption class="sr-only">Works AI starting prices</caption>
@@ -263,13 +282,14 @@ const faq = [
 
   <!-- How we work -->
   <Section id="how" eyebrow="How we work" title="Discover, build, hand over">
-    <ol class="grid gap-5 md:grid-cols-3">
+    <ol class="steps grid gap-10 md:grid-cols-3 md:gap-8">
       {
         steps.map((s, i) => (
-          <li class="relative rounded-[var(--radius-card)] border border-line p-7">
-            <p class="font-display text-7xl font-semibold leading-none text-signal">{i + 1}</p>
-            <h3 class="mt-6 font-display text-h3 font-semibold">{s.title}</h3>
-            <p class="mt-2 text-ink-2">{s.text}</p>
+          <li class="step group relative border-t border-ink/15 pt-6">
+            <span class="step-bar absolute -top-px left-0 h-0.5 w-full origin-left scale-x-0 bg-signal" aria-hidden="true" />
+            <p class="step-num font-display leading-none" aria-hidden="true">0{i + 1}</p>
+            <h3 class="mt-4 font-display text-h3 font-semibold">{s.title}</h3>
+            <p class="mt-2 max-w-sm text-ink-2">{s.text}</p>
           </li>
         ))
       }
@@ -352,131 +372,166 @@ const faq = [
     }
   }
 
-  /* Signature: a hairline in the headline opens into a pill-shaped window onto a slow
-     painted landscape (adapted from the MotionSites "Wild Pil" hero). The pill's box is
-     always full size, so nothing moves around it (CLS 0); only its clip animates. */
-  /* Hand-set lines: "We build (pill)" / "SaaS platforms." / muted second phrase. */
-  @media (min-width: 1024px) {
-    .hero-title {
-      font-size: clamp(3.4rem, 1.2rem + 3.6vw, 4.5rem);
+  /* ---------- Editorial steps ---------- */
+  .step-num {
+    font-size: clamp(5rem, 3rem + 6vw, 8.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(21 23 28 / 0.28);
+    transition:
+      color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      -webkit-text-stroke-color 0.5s;
+  }
+  .step:hover .step-num {
+    color: var(--color-signal);
+    -webkit-text-stroke-color: var(--color-signal);
+  }
+  .step-bar {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .step:hover .step-bar {
+    transform: scaleX(1);
+  }
+
+  /* ---------- Cinematic hero ---------- */
+  .hero-frame {
+    min-height: min(56rem, 100svh);
+  }
+  /* The eclipse lives in the lower part of the frame, behind the rising showcase;
+     the copy above sits on clean black. */
+  .hero-media {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 46%;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+  @media (max-width: 767px) {
+    .hero-media {
+      height: 40%;
     }
   }
-  .hpill {
-    display: inline-block;
-    position: relative;
-    width: 1.9em;
-    height: 0.74em;
-    margin: 0 0.04em;
-    vertical-align: -0.05em;
-  }
-  .hpill-in {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #d8d3cf url('/media/hero-pill.webp') center 60% / cover no-repeat;
-    box-shadow: 0 10px 24px -14px rgb(21 23 28 / 0.45);
-  }
-  .hpill-in::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #b9b3ab;
-    opacity: 0;
-  }
-  .hpill video {
+  .hero-video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 60%;
+    object-position: 50% 70%;
+    opacity: 0;
+    transition: opacity 1.2s ease;
   }
+  .hero-video.is-on {
+    opacity: 1;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 55% 42% at 50% 34%, rgb(8 9 11 / 0.75), transparent 72%);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 1.1rem + 7.4vw, 8rem);
+    line-height: 0.92;
+    font-weight: 520;
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+    color: var(--color-paper);
+  }
+  .hero-muted {
+    color: rgb(246 242 234 / 0.5);
+  }
+  .hero-chip {
+    color: rgb(246 242 234 / 0.82);
+    background: rgb(246 242 234 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(246 242 234 / 0.14);
+  }
+  .hero-fact {
+    color: rgb(246 242 234 / 0.86);
+    background: rgb(246 242 234 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(246 242 234 / 0.12);
+  }
+  .hero-fact svg {
+    color: var(--color-signal);
+  }
+  /* The showcase pills and caption sit on paper, below the frame. */
+
   @media (prefers-reduced-motion: no-preference) {
-    .copy-block.is-active .hpill-in {
-      animation: pill-open 2.1s 0.25s both;
+    /* Signature: the frame opens out of a stadium pill on load (clip only, so nothing
+       around it moves: CLS 0), then the headline rises in. */
+    @media (min-width: 640px) {
+      .hero-frame {
+        animation: frame-open 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
     }
-    .copy-block.is-active .hpill-in::after {
-      animation: pill-line 2.1s 0.25s both;
+    .hero-chip,
+    .hero-fact {
+      animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-  }
-  @keyframes pill-open {
-    0% {
-      clip-path: inset(50% calc(50% - 0.012em) 50% calc(50% - 0.012em) round 999px);
-      animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+    .hero-chip {
+      animation-delay: 0.35s;
     }
-    14% {
-      clip-path: inset(0% calc(50% - 0.012em) 0% calc(50% - 0.012em) round 999px);
-      animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
-    }
-    30% {
-      clip-path: inset(0% calc(50% - 0.08em) 0% calc(50% - 0.08em) round 999px);
-      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    58% {
-      clip-path: inset(0% calc(50% - 0.37em) 0% calc(50% - 0.37em) round 999px);
-      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    100% {
-      clip-path: inset(0% 0% 0% 0% round 999px);
+    .hero-fact {
+      animation-delay: 0.75s;
     }
   }
-  @keyframes pill-line {
-    0%,
-    14% {
-      opacity: 1;
+  @keyframes frame-open {
+    from {
+      clip-path: inset(1.5rem 9% 0 9% round 999px);
     }
-    30%,
-    100% {
+    to {
+      clip-path: inset(0 0 0 0 round clamp(1.6rem, 1rem + 2.2vw, 2.75rem));
+    }
+  }
+  @keyframes hero-rise {
+    from {
       opacity: 0;
+      transform: translateY(14px);
     }
   }
 </style>
 
 
+
 <script>
   // Keep the hero copy in sync with the showcase slide.
   const blocks = [...document.querySelectorAll<HTMLElement>('[data-copy]')];
-  const videos = blocks.map((b) => b.querySelector<HTMLVideoElement>('[data-pill-video]'));
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
-  let loaded = false;
-  const prime = (v: HTMLVideoElement | null) => {
-    if (!v || v.dataset.primed) return;
-    v.dataset.primed = '1';
-    v.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => (s.src = s.dataset.src!));
-    v.load();
-  };
-  const sync = () => {
-    if (!loaded) return;
-    videos.forEach((v, i) => {
-      if (!v) return;
-      if (i === current && !document.hidden) {
-        prime(v);
-        v.play().catch(() => {});
-      } else if (v.dataset.primed) v.pause();
-    });
-  };
-  // The pill footage loads only once the page is idle, so it never competes with the first paint.
-  if (!calm) {
+  // Hero footage: loads only once the page is idle (never competes with the first paint),
+  // fades in when it can play, pauses when the tab is hidden. Reduced motion: no video.
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const start = () => {
-      loaded = true;
-      sync();
+      video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => (s.src = s.dataset.src!));
+      video.addEventListener('playing', () => video.classList.add('is-on'), { once: true });
+      video.load();
+      video.play().catch(() => {});
     };
-    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
-    document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
-    document.addEventListener('visibilitychange', sync);
+    // The CSS eclipse carries the first paint; the footage takes over on the first
+    // interaction, or a few seconds after load, whichever comes first.
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200);
+    };
+    ['pointermove', 'touchstart', 'scroll', 'keydown'].forEach((ev) => addEventListener(ev, go, { once: true, passive: true }));
+    const later = () => setTimeout(go, 4500);
+    document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
+    document.addEventListener('visibilitychange', () => (document.hidden ? video.pause() : video.play().catch(() => {})));
   }
   document.addEventListener('showcase:change', (e) => {
     const index = (e as CustomEvent<{ index: number }>).detail.index;
-    current = index;
     blocks.forEach((b, i) => {
       const on = i === index;
       b.classList.toggle('is-active', on);
       if (on) b.removeAttribute('aria-hidden');
       else b.setAttribute('aria-hidden', 'true');
     });
-    sync();
   });
 
 </script>

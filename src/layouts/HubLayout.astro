@@ -1,5 +1,4 @@
 ---
-import FlowLines from '@/components/FlowLines.astro';
 import BaseLayout from './BaseLayout.astro';
 import Section from '@/components/Section.astro';
 import CtaButtons from '@/components/CtaButtons.astro';
@@ -26,9 +25,10 @@ const faqFilled = faq.map((f) => ({ q: fillPrices(f.q), a: fillPrices(f.a) }));
 ---
 
 <BaseLayout title={title} description={description} path={path} breadcrumbs={[{ name: eyebrow, path }]} schema={[...schema, ...(faq.length ? [faqPage(faqFilled)] : [])]}>
-  <section class="grain relative overflow-hidden">
-    <FlowLines />
-    <div class="container-x relative grid gap-10 pb-14 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-14">
+  <section class="frame-inset hero-pull relative">
+    <div class="frame-dark">
+    <div class="frame-guides" aria-hidden="true"></div>
+    <div class="frame-copy container-x relative grid gap-10 pb-20 pt-10 sm:pb-28 sm:pt-14 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-14">
       <div>
         <p class="eyebrow reveal">{eyebrow}</p>
         <h1 class="mt-5 text-h1">{h1}</h1>
@@ -52,6 +52,7 @@ const faqFilled = faq.map((f) => ({ q: fillPrices(f.q), a: fillPrices(f.a) }));
           ))}
         </ul>
       </nav>
+    </div>
     </div>
   </section>
 
