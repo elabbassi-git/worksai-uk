@@ -20,6 +20,11 @@
         ],
         "createdAt": "2026-11-24T11:57:06.869Z",
         "reason": "assistant: intentional blueprint motif for a software-engineering studio, masked to hero areas only"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-28T23:56:43.971Z"
       }
     ]
   }
