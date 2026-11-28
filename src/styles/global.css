@@ -16,6 +16,15 @@
   font-display: swap;
 }
 
+/* Editorial italic serif for accent words only (OFL, self-hosted, not preloaded) */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: optional; /* never swaps late, so it can never shift layout */
+}
+
 /* Metric-matched fallback keeps CLS near zero while the display font loads */
 @font-face {
   font-family: 'Bricolage Fallback';
@@ -46,6 +55,7 @@
 
   --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   --text-display: clamp(2.9rem, 1.4rem + 6.2vw, 7.25rem);
