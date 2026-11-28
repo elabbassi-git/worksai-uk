@@ -1,4 +1,5 @@
 ---
+import FlowLines from '@/components/FlowLines.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
@@ -25,8 +26,8 @@ const wa = `Hello Works AI, I read your guide on ${d.keyword} and would like som
 
 <BaseLayout title={d.title} description={d.description} path={d.path} breadcrumbs={[{ name: d.h1, path: d.path }]} schema={d.faq.length ? [faqPage(faqFilled)] : []} updated={d.updated} whatsappMessage={wa}>
   <div class="read-progress" aria-hidden="true"></div>
-  <section class="relative overflow-hidden">
-    <div aria-hidden="true" class="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_60%)]"></div>
+  <section class="grain relative overflow-hidden">
+    <FlowLines />
     <div class="container-x relative pb-14 pt-10 sm:pb-20 sm:pt-14">
       <p class="eyebrow reveal">For {d.audience}</p>
       <h1 class="mt-5 text-h1">{d.h1}</h1>

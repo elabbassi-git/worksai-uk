@@ -10,10 +10,11 @@ interface Props {
   badge?: string;
 }
 const { eyebrow, title, intro, badge } = Astro.props;
+import FlowLines from './FlowLines.astro';
 ---
 
-<section class="page-hero relative overflow-hidden">
-  <div aria-hidden="true" class="glow pointer-events-none absolute inset-0"></div>
+<section class="page-hero grain relative overflow-hidden">
+  <FlowLines />
   <div class="container-x relative flex flex-col items-center pb-14 pt-12 text-center sm:pb-20 sm:pt-16">
     <p class="reveal inline-flex items-center gap-2 rounded-full border border-line bg-card/80 px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-2 shadow-[var(--shadow-card)]">
       <span class="size-1.5 rounded-full bg-signal" aria-hidden="true"></span>
@@ -34,12 +35,6 @@ const { eyebrow, title, intro, badge } = Astro.props;
 </section>
 
 <style>
-  .glow {
-    background:
-      radial-gradient(42rem 22rem at 18% 0%, rgb(236 91 42 / 0.16), transparent 70%),
-      radial-gradient(40rem 24rem at 85% 10%, rgb(29 74 57 / 0.14), transparent 70%),
-      radial-gradient(30rem 16rem at 50% 100%, rgb(236 91 42 / 0.06), transparent 70%);
-  }
   @media (prefers-reduced-motion: no-preference) {
     .live {
       animation: live 1.6s ease-in-out infinite;

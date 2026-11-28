@@ -1,4 +1,5 @@
 ---
+import FlowLines from '@/components/FlowLines.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
@@ -67,8 +68,8 @@ const wa = d.whatsappMessage ?? `Hello Works AI, I'm interested in ${d.navLabel}
 
 <BaseLayout title={d.title} description={d.description} path={d.path} breadcrumbs={crumbs} schema={schema} updated={d.updated} whatsappMessage={wa}>
   <!-- 1. Hero -->
-  <section class="relative overflow-hidden">
-    <div aria-hidden="true" class="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]"></div>
+  <section class="grain relative overflow-hidden">
+    <FlowLines />
     <div class="container-x relative grid gap-12 pb-16 pt-10 sm:pb-24 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:items-center">
       <div>
         <p class="eyebrow reveal">{groupCrumb.name}{parent && ` / ${parent.data.navLabel}`}</p>

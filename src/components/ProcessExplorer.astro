@@ -507,7 +507,7 @@ const stepsFor = (kind: 'nodes' | 'edges', itemId: string) =>
   const STEP_MS = 4600; // time on each step while auto-playing
   const RESUME_MS = 9000; // after a manual click, auto-play resumes after this idle time
 
-  document.querySelectorAll<HTMLElement>('[data-process]').forEach((root) => {
+  const init = (root: HTMLElement) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
     const pillLabel = root.querySelector<HTMLElement>('[data-autoplay-label]');
@@ -664,5 +664,22 @@ const stepsFor = (kind: 'nodes' | 'edges', itemId: string) =>
     ).observe(root);
 
     select(0);
-  });
+  };
+
+  // Start each explorer only when it nears the viewport: keeps start-up work off the
+  // critical path, and its one-time layout change happens off-screen (CLS 0).
+  const roots = document.querySelectorAll<HTMLElement>('[data-process]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          init(e.target as HTMLElement);
+        });
+      },
+      { rootMargin: '600px 0px' },
+    );
+    roots.forEach((r) => io.observe(r));
+  } else roots.forEach(init);
 </script>

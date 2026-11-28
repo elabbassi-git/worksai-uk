@@ -49,9 +49,9 @@
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   --text-display: clamp(2.6rem, 1.6rem + 4.4vw, 5.25rem);
-  --text-display--line-height: 0.98;
+  --text-display--line-height: 0.94;
   --text-h1: clamp(2.25rem, 1.55rem + 3vw, 4rem);
-  --text-h1--line-height: 1.02;
+  --text-h1--line-height: 0.98;
   --text-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
   --text-h2--line-height: 1.08;
   --text-h3: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
@@ -95,15 +95,24 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 650;
-    letter-spacing: -0.022em;
+    font-weight: 600;
+    letter-spacing: -0.024em;
     text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-weight: 560;
+    letter-spacing: -0.034em;
+  }
+  .text-display {
+    font-weight: 540;
+    letter-spacing: -0.045em;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-signal-soft);
+    background: rgb(236 91 42 / 0.3);
     color: var(--color-ink);
   }
   a {
